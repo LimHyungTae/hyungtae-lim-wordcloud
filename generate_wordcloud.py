@@ -228,7 +228,7 @@ final_keywords = {k: v for k, v in merged_keywords.items() if v >= 1}
 
 # Boost "Robust" to ensure it's the largest and in the center
 if 'Robust' in final_keywords:
-    final_keywords['Robust'] = final_keywords['Robust']  # Triple the weight
+    final_keywords['Robust'] = final_keywords['Robust'] * 3 # Triple the weight
 
 print("Keywords for word cloud:")
 for k, v in sorted(final_keywords.items(), key=lambda x: -x[1])[:30]:
@@ -299,7 +299,7 @@ styles = [
     {
         'name': 'style1_vibrant',
         'color_func': color_func_vibrant,
-        'prefer_horizontal': 0.9,  # Horizontal for Robust
+        'prefer_horizontal': 0.8,  # Horizontal for Robust
         'max_font_size': 150,
         'colormap': None,
     },
@@ -320,10 +320,9 @@ styles = [
     {
         'name': 'style4_professional',
         'color_func': color_func_professional,
-        'prefer_horizontal': 0.9,  # Horizontal for Robust
+        'prefer_horizontal': 0.8,  # Horizontal for Robust
         'max_font_size': 180,
         'colormap': None,
-        'random_state': 7,  # Different seed for better centering
     },
     {
         'name': 'style5_viridis',
@@ -345,7 +344,7 @@ for style in styles:
         'min_font_size': 12,
         'max_font_size': style['max_font_size'],
         'relative_scaling': 0.5,
-        'random_state': style.get('random_state', 42),
+        'random_state': style.get('random_state', 8),
     }
 
     # Add colormap if specified
